@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 40% 6%;
+    --foreground: 240 10% 90%;
+    --primary: 155 100% 50%;
+    --primary-foreground: 240 40% 6%;
+    --secondary: 195 100% 50%;
+    --secondary-foreground: 240 40% 6%;
+    --muted: 260 30% 18%;
+    --muted-foreground: 240 10% 55%;
+    --accent: 270 60% 50%;
+    --accent-foreground: 240 10% 95%;
+    --border: 260 30% 20%;
+    --neon-green: 155 100% 50%;
+    --neon-blue: 195 100% 50%;
+    --neon-purple: 270 60% 50%;
+  }
+  * { border-color: hsl(var(--border)); }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Syne', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 { font-family: 'Space Mono', monospace; }
+}
+
+@layer utilities {
+  .glass-card {
+    background: hsla(240, 30%, 10%, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsla(270, 60%, 50%, 0.2);
+  }
+  .glow-green { text-shadow: 0 0 20px hsla(155,100%,50%,0.5), 0 0 40px hsla(155,100%,50%,0.2); }
+  .glow-blue { text-shadow: 0 0 20px hsla(195,100%,50%,0.5), 0 0 40px hsla(195,100%,50%,0.2); }
+  .glow-box-green { box-shadow: 0 0 20px hsla(155,100%,50%,0.15), 0 0 40px hsla(155,100%,50%,0.05); }
+  .neon-border-green { border-color: hsla(155,100%,50%,0.3); }
+  .neon-border-blue { border-color: hsla(195,100%,50%,0.3); }
+  .neon-border-purple { border-color: hsla(270,60%,50%,0.3); }
+}
+
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: hsl(240 40% 6%); }
+::-webkit-scrollbar-thumb { background: hsl(260 30% 25%); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(155 100% 50%); }
